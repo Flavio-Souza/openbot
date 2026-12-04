@@ -1478,6 +1478,10 @@ jobs:
         if: ${{ (!cancelled()) && (matrix.shard == 2 || matrix.shard == 0) }}
         run: bun run test:custom-agent-steer
 
+      - name: Run the custom ACP stream answer E2E test
+        if: ${{ (!cancelled()) && (matrix.shard == 2 || matrix.shard == 0) }}
+        run: bun run test:custom-acp-stream-answer
+
       - name: Run the Grok question E2E test
         if: ${{ (!cancelled()) && (matrix.shard == 2 || matrix.shard == 0) }}
         run: bun run test:grok-question
@@ -1569,6 +1573,7 @@ jobs:
             .openbot-build/grok-steer-e2e/
             .openbot-build/opencode-steer-e2e/
             .openbot-build/custom-agent-steer-e2e/
+            .openbot-build/custom-acp-stream-answer-e2e/
             .openbot-build/grok-question-e2e/
             .openbot-build/grok-partial-model-list-e2e/
             .openbot-build/pi-steer-e2e/

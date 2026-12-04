@@ -127,6 +127,8 @@ function requiredCwd(params: unknown): string {
 export class CustomAcpAgentsClient extends EventEmitter<ClientEvents> implements AgentClient {
   readonly contextCompaction = CUSTOM_ACP_CONTEXT_COMPACTION;
   readonly provider = "acp" as const;
+  // Every custom flavor but omp streams its answer; a channel waits for the row to complete.
+  readonly provisionalAnswers = true;
   readonly turnContext = true;
   readonly #source: CustomAgentSource;
   readonly #createChild: CustomAgentChildFactory;
